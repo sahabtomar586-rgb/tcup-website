@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCUP Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
+.card{max-width:650px;margin:25px auto;background:#1d293b;padding:22px;border-radius:16px}
+h1{color:#f5b942}
+input,textarea,button{width:100%;padding:13px;margin:8px 0;border-radius:8px;font-size:15px}
+input,textarea{background:#101827;color:white;border:1px solid #526078}
+button{background:#f5b942;color:#172033;border:0;font-weight:bold}
+.secondary{background:#34445c;color:white}
+.item{background:#101827;padding:14px;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
+.small{font-size:13px;color:#bdc8d7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>TCUP ADMIN</h1>
+<p>Every Cup Tells a Brand.</p>
+
+<section id="login">
+<h2>Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</section>
+
+<section id="verify" class="hidden">
+<h2>Email Verification Required</h2>
+<p>Verify your email to continue.</p>
+<button id="sendVerify">Send Verification Email</button>
+<button id="checkVerify" class="secondary">Check Verification</button>
+<button id="logout1" class="secondary">Logout</button>
+</section>
+
+<section id="dashboard" class="hidden">
+<h2>Dashboard</h2>
+<p id="adminEmail" class="small"></p>
+
+<h3>Add New Record</h3>
+<input id="title" placeholder="Record Title">
+<textarea id="description" placeholder="Description"></textarea>
+<button id="addRecord">Save Private Record</button>
+
+<h3>Evidence Records</h3>
+<button id="refresh" class="secondary">Refresh Records</button>
+<div id="records"></div>
+<button id="logout2" class="secondary">Logout</button>
+</section>
+
+<p id="message" aria-live="polite"></p>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+
+import {
+ getAuth, signInWithEmailAndPassword, sendEmailVerification,
+ signOut, onAuthStateChanged, reload
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+import {
+ getFirestore, collection, addDoc, getDocs, updateDoc,
+ doc, serverTimestamp, query, orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyDv7bcfkskH9_bYrYqSM9cE3FDtcVWU2b8",
+ authDomain: "tcup-7866c.firebaseapp.com",
+ projectId: "tcup-7866c",
+ storageBucket: "tcup-7866c.firebasestorage.app",
+ messagingSenderId: "69742367467",
+ appId: "1:69742367467:web:75c7a0c64b9f985b18a4ae",
+ measurementId: "G-38X634Z1WW"
+};
+
+const ADMIN_EMAIL = "sahabtomar586@gmail.com";
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+const loginBox = $("login");
+const verifyBox = $("verify");
+const dashboardBox = $("dashboard");
+
+function message(text){ $("message").textContent = text; }
+
+function show(section){
+ loginBox.classList.add("hidden");
+ verifyBox.classList.add("hidden");
+ dashboardBox.classList.add("hidden");
+ section.classList.remove("hidden");
+}
+
+$("loginBtn").onclick = async () => {
+ const email = $("email").value.trim().toLowerCase();
+ const password = $("password").value;
+ if(email !== ADMIN_EMAIL){message("Unauthorized email.");return;}
+ try{
+  message("Signing in...");
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){message("Login error: "+e.message);}
+};
+
+$("sendVerify").onclick = async () => {
+ try{
+  await sendEmailVerification(auth.currentUser);
+  message("Verification email sent. Check your Gmail.");
+ }catch(e){message(e.message);}
+};
+
+$("checkVerify").onclick = async () => {
+ try{
+  await reload(auth.currentUser);
+  if(auth.currentUser.emailVerified){
+   show(dashboardBox);
+   await loadRecords();
+  }else{message("Email is not verified yet.");}
+ }catch(e){message(e.message);}
+};
+
+async function logout(){
+ await signOut(auth);
+ message("Logged out.");
+}
+$("logout1").onclick = logout;
+$("logout2").onclick = logout;
+
+onAuthStateChanged(auth, async user => {
+ if(!user){show(loginBox);return;}
+ if((user.email||"").toLowerCase() !== ADMIN_EMAIL){
+  await signOut(auth);
+  show(loginBox);
+  message("Unauthorized account.");
+  return;
+ }
+ await reload(user);
+ if(auth.currentUser.emailVerified){
+  show(dashboardBox);
+  $("adminEmail").textContent = user.email;
+  await loadRecords();
+ }else{
+  show(verifyBox);
+  message("Please verify your email.");
+ }
+});
+
+$("addRecord").onclick = async () => {
+ const user = auth.currentUser;
+ const title = $("title").value.trim();
+ const description = $("description").value.trim();
+
+ if(!user || !user.emailVerified){message("Please login and verify email.");return;}
+ if(!title){message("Enter a title.");return;}
+
+ try{
+  await addDoc(collection(db,"proofs"),{
+   title,
+   description,
+   status:"private",
+   ownerUid:user.uid,
+   createdAt:serverTimestamp()
+  });
+  $("title").value="";
+  $("description").value="";
+  message("Private record saved successfully.");
+  await loadRecords();
+ }catch(e){message("Save error: "+e.message);}
+};
+
+async function loadRecords(){
+ const area = $("records");
+ area.textContent = "Loading...";
+ try{
+  const q = query(collection(db,"proofs"),orderBy("createdAt","desc"));
+  const snapshot = await getDocs(q);
+  area.innerHTML = "";
+
+  if(snapshot.empty){
+   area.textContent = "No records found.";
+   return;
+  }
+
+  snapshot.forEach(item => {
+   const data = item.data();
+   const box = document.createElement("div");
+   box.className="item";
+
+   const heading=document.createElement("h3");
+   heading.textContent=data.title || "Untitled";
+   const desc=document.createElement("p");
+   desc.textContent=data.description || "";
+   const status=document.createElement("p");
+   status.textContent="Status: "+(data.status || "unknown");
+   status.className="small";
+
+   box.append(heading,desc,status);
+
+   const button=document.createElement("button");
+   button.textContent=data.status==="published"?"Make Private":"Publish";
+   button.onclick=async()=>{
+    try{
+     await updateDoc(doc(db,"proofs",item.id),{
+      status:data.status==="published"?"private":"published"
+     });
+     message("Record status updated.");
+     await loadRecords();
+    }catch(e){message("Update error: "+e.message);}
+   };
+   box.append(button);
+   area.append(box);
+  });
+ }catch(e){
+  area.textContent="Could not load records: "+e.message;
+ }
+}
+
+$("refresh").onclick=loadRecords;
+</script>
+</body>
+</html>
+
