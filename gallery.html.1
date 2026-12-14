@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081629">
+<meta name="description" content="TCUP connects local businesses with customers through smart paper cup advertising and QR experiences.">
+<title>TCUP | Every Cup Tells a Brand</title>
+
+<style>
+:root {
+  --navy:#081629;
+  --navy2:#102641;
+  --gold:#e8bd65;
+  --gold2:#f5d995;
+  --white:#ffffff;
+  --muted:#b9c5d4;
+  --card:#10243b;
+  --line:rgba(232,189,101,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.7;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.container{width:min(1120px,90%);margin:auto}
+.gold{color:var(--gold)}
+.section{padding:82px 0;scroll-margin-top:80px}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:clamp(27px,5vw,39px);color:var(--gold)}
+.section-title p{color:var(--muted);margin-top:8px}
+.btn{
+  display:inline-block;padding:13px 23px;border-radius:7px;
+  background:var(--gold);color:var(--navy);font-weight:800;
+  border:1px solid var(--gold);transition:.2s;cursor:pointer;
+}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--gold)}
+.btn-outline:hover{background:var(--gold);color:var(--navy)}
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(8,22,41,.97);
+  border-bottom:1px solid var(--line);
+}
+.navbar{
+  min-height:72px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:1px;color:white}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:13px;color:#e5eaf0}
+.nav-links a:hover{color:var(--gold)}
+.menu-btn{
+  display:none;background:none;color:var(--gold);
+  border:1px solid var(--line);padding:7px 12px;border-radius:6px;
+}
+.hero{
+  min-height:590px;display:flex;align-items:center;text-align:center;
+  background:
+  radial-gradient(ellipse at 50% 0%,#244365 0%,transparent 55%),
+  linear-gradient(145deg,#102943,#081629 70%);
+  padding:85px 0;
+}
+.hero-content{max-width:820px;margin:auto}
+.eyebrow{
+  display:inline-block;color:var(--gold);
+  border:1px solid var(--line);border-radius:30px;
+  padding:7px 16px;font-size:12px;letter-spacing:1px;
+  margin-bottom:23px;
+}
+.hero h1{
+  font-size:clamp(42px,8vw,76px);
+  line-height:1.08;margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:660px;margin:0 auto 30px;color:#d0dbe7;font-size:17px}
+.hero-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.hero-note{margin-top:36px;color:#aebed0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:25px;
+}
+.card h3{color:var(--gold);margin-bottom:10px;font-size:19px}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:30px;margin-bottom:12px}
+.about-content{max-width:850px;margin:auto;text-align:center;color:#d4deea}
+.about-content p{margin-bottom:16px}
+.steps{counter-reset:step}
+.step{position:relative}
+.step:before{
+  counter-increment:step;content:counter(step);
+  display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;background:var(--gold);
+  color:var(--navy);font-weight:900;border-radius:50%;margin-bottom:15px;
+}
+.highlight{
+  background:linear-gradient(120deg,#102a46,#142d47);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.offer-card{
+  background:#10243b;border:1px solid var(--line);
+  padding:23px;border-radius:12px;overflow-wrap:anywhere;
+}
+.offer-card h3{color:var(--gold);margin-bottom:9px}
+.offer-card p{color:var(--muted);font-size:14px}
+.offer-label{
+  display:inline-block;background:#1b3d38;color:#b9edcb;
+  border-radius:20px;padding:3px 10px;font-size:11px;margin-bottom:12px;
+}
+.empty-state{
+  text-align:center;padding:30px;border:1px dashed var(--line);
+  border-radius:12px;color:var(--muted);grid-column:1/-1;
+}
+.partner{
+  text-align:center;background:linear-gradient(135deg,#183655,#0e2037);
+  border:1px solid var(--line);border-radius:17px;padding:45px 25px;
+}
+.partner h2{font-size:32px;color:var(--gold);margin-bottom:12px}
+.partner p{color:#d1dce8;max-width:700px;margin:0 auto 23px}
+.faq-list{max-width:850px;margin:auto}
+details{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:17px 19px;margin-bottom:12px;
+}
+summary{cursor:pointer;font-weight:700;color:var(--gold)}
+details p{color:var(--muted);font-size:14px;margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.contact-card{background:var(--card);padding:23px;border-radius:12px;border:1px solid var(--line)}
+.contact-card h3{color:var(--gold);margin-bottom:7px}
+.contact-card p{color:var(--muted);overflow-wrap:anywhere}
+.contact-card a{color:var(--gold)}
+footer{
+  background:#050e1b;border-top:1px solid var(--line);
+  padding:35px 0;text-align:center;color:var(--muted);
+}
+footer .logo{margin-bottom:10px}
+.footer-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:17px 0}
+.footer-links a{font-size:13px;color:#d5dfeb}
+footer small{font-size:11px}
+#languageBtn{
+  border:1px solid var(--gold);color:var(--gold);
+  background:transparent;padding:7px 12px;border-radius:6px;cursor:pointer;
+}
+@media(max-width:850px){
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:72px;left:0;width:100%;
+    background:#0b1b30;padding:20px 5%;flex-direction:column;
+    align-items:flex-start;border-bottom:1px solid var(--line);
+  }
+  .nav-links.open{display:flex}
+  .grid,.offer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:570px){
+  .grid,.offer-grid,.contact-grid{grid-template-columns:1fr}
+  .section{padding:62px 0}
+  .hero{min-height:540px}
+  .hero p{font-size:15px}
+  .partner h2{font-size:26px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a class="logo" href="#home">TCUP
+      <small>TOMARS COMMUNITY ULTRA PRODUCTION</small>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-en="Home" data-hi="होम">Home</a>
+      <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+      <a href="#how" data-en="How It Works" data-hi="कैसे काम करता है">How It Works</a>
+      <a href="#offers" data-en="Offers" data-hi="ऑफर्स">Offers</a>
+      <a href="#partner" data-en="Partnership" data-hi="पार्टनरशिप">Partnership</a>
+      <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+      <button id="languageBtn">हिंदी</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <span class="eyebrow" data-en="SMART PAPER CUP ADVERTISING"
+      data-hi="स्मार्ट पेपर कप विज्ञापन">SMART PAPER CUP ADVERTISING</span>
+    <h1>Every Cup Tells<br><span data-en="a Brand." data-hi="एक ब्रांड की कहानी।">a Brand.</span></h1>
+    <p data-en="A simple cup. A smarter connection. TCUP brings local businesses and customers closer through paper cup advertising and QR experiences."
+       data-hi="एक साधारण कप, एक स्मार्ट कनेक्शन। TCUP पेपर कप विज्ञापन और QR अनुभव के माध्यम से स्थानीय व्यवसायों और ग्राहकों को जोड़ने का प्रयास है।">
+       A simple cup. A smarter connection. TCUP brings local businesses and customers closer through paper cup advertising and QR experiences.
+    </p>
+    <div class="hero-actions">
+      <a href="#offers" class="btn" data-en="Explore Offers" data-hi="ऑफर्स देखें">Explore Offers</a>
+      <a href="#partner" class="btn btn-outline" data-en="Partner With Us" data-hi="हमसे जुड़ें">Partner With Us</a>
+    </div>
+    <div class="hero-note" data-en="Discover local brands • Explore offers • Stay connected"
+      data-hi="स्थानीय ब्रांड खोजें • ऑफर्स देखें • जुड़े रहें">
+      Discover local brands • Explore offers • Stay connected
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="About TCUP" data-hi="TCUP के बारे में">About TCUP</h2>
+      <p data-en="Tomars Community Ultra Production"
+         data-hi="टॉमर्स कम्युनिटी अल्ट्रा प्रोडक्शन">Tomars Community Ultra Production</p>
+    </div>
+    <div class="about-content">
+      <p data-en="TCUP is a paper cup advertising concept designed to create a connection between local businesses and everyday customers."
+         data-hi="TCUP पेपर कप विज्ञापन की एक ऐसी अवधारणा है जिसका उद्देश्य स्थानीय व्यवसायों और रोज़मर्रा के ग्राहकों के बीच संपर्क बनाना है।">
+        TCUP is a paper cup advertising concept designed to create a connection between local businesses and everyday customers.
+      </p>
+      <p data-en="A tea break can become an opportunity to discover a local brand, learn about an offer or connect with a business through a QR code."
+         data-hi="चाय का एक छोटा-सा ब्रेक किसी स्थानीय ब्रांड, ऑफर या व्यवसाय को QR कोड के माध्यम से जानने का अवसर बन सकता है।">
+        A tea break can become an opportunity to discover a local brand, learn about an offer or connect with a business through a QR code.
+      </p>
+    </div>
+    <div class="grid" style="margin-top:35px">
+      <article class="card">
+        <div class="icon">☕</div>
+        <h3 data-en="Everyday Reach" data-hi="रोज़मर्रा की पहुँच">Everyday Reach</h3>
+        <p data-en="Use an everyday tea moment as a possible brand discovery opportunity."
+           data-hi="रोज़मर्रा की चाय के समय को ब्रांड खोजने का अवसर बनाना।">
+          Use an everyday tea moment as a possible brand discovery opportunity.
+        </p>
+      </article>
+      <article class="card">
+        <div class="icon">▦</div>
+        <h3 data-en="QR Connection" data-hi="QR कनेक्शन">QR Connection</h3>
+        <p data-en="Let customers scan a code to explore participating businesses."
+           data-hi="ग्राहक QR कोड स्कैन करके जुड़े हुए व्यवसायों की जानकारी देख सकते हैं।">
+          Let customers scan a code to explore participating businesses.
+        </p>
+      </article>
+      <article class="card">
+        <div class="icon">◎</div>
+        <h3 data-en="Local Discovery" data-hi="स्थानीय खोज">Local Discovery</h3>
+        <p data-en="Create opportunities for customers to discover businesses in their community."
+           data-hi="ग्राहकों को अपने आसपास के व्यवसायों को जानने का अवसर देना।">
+          Create opportunities for customers to discover businesses in their community.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section highlight" id="how">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="How It Works" data-hi="यह कैसे काम करता है">How It Works</h2>
+      <p data-en="A simple journey from cup to connection."
+         data-hi="कप से कनेक्शन तक एक आसान प्रक्रिया।">
+        A simple journey from cup to connection.
+      </p>
+    </div>
+    <div class="grid steps">
+      <article class="card step">
+        <h3 data-en="Pick a TCUP" data-hi="TCUP कप प्राप्त करें">Pick a TCUP</h3>
+        <p data-en="A customer receives a participating paper cup at a tea shop."
+           data-hi="ग्राहक को चाय की दुकान पर TCUP वाला पेपर कप मिलता है।">
+          A customer receives a participating paper cup at a tea shop.
+        </p>
+      </article>
+      <article class="card step">
+        <h3 data-en="Scan the QR Code" data-hi="QR कोड स्कैन करें">Scan the QR Code</h3>
+        <p data-en="The customer scans the QR code printed on the cup."
+           data-hi="ग्राहक कप पर छपे QR कोड को स्कैन करता है।">
+          The customer scans the QR code printed on the cup.
+        </p>
+      </article>
+      <article class="card step">
+        <h3 data-en="Discover a Brand" data-hi="ब्रांड के बारे में जानें">Discover a Brand</h3>
+        <p data-en="The customer can explore published business information and offers."
+           data-hi="ग्राहक प्रकाशित व्यावसायिक जानकारी और ऑफर्स देख सकता है।">
+          The customer can explore published business information and offers.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="section" id="offers">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Brand Offers & Updates" data-hi="ब्रांड ऑफर्स और अपडेट">Brand Offers & Updates</h2>
+      <p data-en="Explore information published by participating brands."
+         data-hi="जुड़े हुए ब्रांड द्वारा प्रकाशित जानकारी देखें।">
+        Explore information published by participating brands.
+      </p>
+    </div>
+    <div class="offer-grid" id="offersList">
+      <div class="empty-state" data-en="Loading published updates..."
+        data-hi="प्रकाशित अपडेट लोड हो रहे हैं...">Loading published updates...</div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS PARTNERSHIP -->
+<section class="section highlight" id="partner">
+  <div class="container">
+    <div class="partner">
+      <h2 data-en="Grow Your Brand With TCUP"
+        data-hi="TCUP के साथ अपने ब्रांड को आगे बढ़ाएँ">
+        Grow Your Brand With TCUP
+      </h2>
+      <p data-en="Are you a local business interested in reaching more people? Explore the idea of paper cup advertising and QR-based customer discovery with TCUP."
+         data-hi="क्या आप एक स्थानीय व्यवसाय चलाते हैं और अधिक लोगों तक पहुँचना चाहते हैं? TCUP के साथ पेपर कप विज्ञापन और QR आधारित ग्राहक संपर्क की अवधारणा जानें।">
+        Are you a local business interested in reaching more people? Explore the idea of paper cup advertising and QR-based customer discovery with TCUP.
+      </p>
+      <a class="btn" href="https://wa.me/917300307652?text=Hello%20TCUP%2C%20I%20want%20to%20know%20about%20business%20partnership."
+         data-en="Contact for Partnership" data-hi="पार्टनरशिप के लिए संपर्क करें">
+        Contact for Partnership
+      </a>
+      <p style="font-size:12px;margin-top:17px"
+         data-en="Partnership details, availability and terms are subject to discussion and confirmation."
+         data-hi="पार्टनरशिप की जानकारी, उपलब्धता और शर्तें चर्चा और पुष्टि के अधीन हैं।">
+        Partnership details, availability and terms are subject to discussion and confirmation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Frequently Asked Questions" data-hi="अक्सर पूछे जाने वाले सवाल">Frequently Asked Questions</h2>
+      <p data-en="Quick answers about the TCUP concept."
+         data-hi="TCUP की अवधारणा से जुड़े आसान जवाब।">
+        Quick answers about the TCUP concept.
+      </p>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary data-en="What is TCUP?" data-hi="TCUP क्या है?">What is TCUP?</summary>
+        <p data-en="TCUP is a paper cup advertising concept that aims to connect local businesses with customers."
+           data-hi="TCUP पेपर कप विज्ञापन की अवधारणा है, जिसका उद्देश्य स्थानीय व्यवसायों को ग्राहकों से जोड़ना है।">
+          TCUP is a paper cup advertising concept that aims to connect local businesses with customers.
+        </p>
+      </details>
+      <details>
+        <summary data-en="How does the QR code work?" data-hi="QR कोड कैसे काम करता है?">How does the QR code work?</summary>
+        <p data-en="Customers can scan the QR code using a compatible phone camera to open the linked page."
+           data-hi="ग्राहक अपने फोन के कैमरे से QR कोड स्कैन करके उससे जुड़े पेज को खोल सकते हैं।">
+          Customers can scan the QR code using a compatible phone camera to open the linked page.
+        </p>
+      </details>
+      <details>
+        <summary data-en="Does every offer remain available?"
+          data-hi="क्या हर ऑफर हमेशा उपलब्ध रहता है?">
+          Does every offer remain available?
+        </summary>
+        <p data-en="No. Offers and business information may change. Please confirm details directly with the business."
+           data-hi="नहीं। ऑफर और व्यावसायिक जानकारी बदल सकती है। कृपया जानकारी संबंधित व्यवसाय से सीधे पुष्टि करें।">
+          No. Offers and business information may change. Please confirm details directly with the business.
+        </p>
+      </details>
+      <details>
+        <summary data-en="How can a business contact TCUP?"
+          data-hi="कोई व्यवसाय TCUP से कैसे संपर्क कर सकता है?">
+          How can a business contact TCUP?
+        </summary>
+        <p data-en="Use the partnership contact link or email shown on this website."
+           data-hi="इस वेबसाइट पर दिए गए पार्टनरशिप लिंक या ईमेल के माध्यम से संपर्क करें।">
+          Use the partnership contact link or email shown on this website.
+        </p>
+      </details>
+      <details>
+        <summary data-en="Is TCUP available everywhere?"
+          data-hi="क्या TCUP हर जगह उपलब्ध है?">
+          Is TCUP available everywhere?
+        </summary>
+        <p data-en="Availability depends on participating locations and confirmed business arrangements."
+           data-hi="उपलब्धता जुड़े हुए स्थानों और व्यवसायों के साथ हुई पुष्टि पर निर्भर करती है।">
+          Availability depends on participating locations and confirmed business arrangements.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section highlight" id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2 data-en="Contact TCUP" data-hi="TCUP से संपर्क करें">Contact TCUP</h2>
+      <p data-en="Let's start a conversation."
+         data-hi="आइए, बातचीत शुरू करें।">Let's start a conversation.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 data-en="Email Us" data-hi="ईमेल करें">Email Us</h3>
+        <p><a href="mailto:chetnadlp328024@gmail.com">chetnadlp328024@gmail.com</a></p>
+      </div>
+      <div class="contact-card">
+        <h3 data-en="WhatsApp / Phone" data-hi="व्हाट्सऐप / फोन">WhatsApp / Phone</h3>
+        <p><a href="https://wa.me/917300307652">+91 73003 07652</a></p>
+      </div>
+      <div class="contact-card">
+        <h3 data-en="Brand" data-hi="ब्रांड">Brand</h3>
+        <p>TCUP – Tomars Community Ultra Production</p>
+      </div>
+      <div class="contact-card">
+        <h3 data-en="Tagline" data-hi="टैगलाइन">Tagline</h3>
+        <p class="gold">Every Cup Tells a Brand.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo">TCUP</div>
+    <p>Every Cup Tells a Brand.</p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#offers">Offers</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <small>© 2026 TCUP. All rights reserved.</small>
+    <br>
+    <small>Business details and offers are subject to confirmation.</small>
+  </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+  navLinks.classList.toggle("open");
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+  link.addEventListener("click",()=>navLinks.classList.remove("open"));
+});
+
+let currentLanguage="en";
+const languageBtn=document.getElementById("languageBtn");
+
+languageBtn.addEventListener("click",()=>{
+  currentLanguage=currentLanguage==="en"?"hi":"en";
+  document.documentElement.lang=currentLanguage;
+  document.querySelectorAll("[data-en]").forEach(element=>{
+    element.textContent=element.dataset[currentLanguage];
+  });
+  languageBtn.textContent=currentLanguage==="en"?"हिंदी":"English";
+});
+</script>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.co>
+
+
