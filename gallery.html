@@ -1,119 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TCUP | Public Gallery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d2b">
+<meta name="description" content="TCUP — Tomars Community Ultra Production. Every Cup Tells a Brand. Jaipur's community-powered cup advertising platform.">
+<title>TCUP | Every Cup Tells a Brand</title>
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#101827;
- color:#fff;
- font-family:Arial,sans-serif;
-}
-header{
- padding:35px 18px;
- text-align:center;
- background:#1d293b;
- border-bottom:2px solid #f5b942;
-}
-.logo{font-size:38px;color:#f5b942;font-weight:bold}
-header p{color:#c4cedc}
-main{max-width:850px;margin:auto;padding:20px}
-h2{color:#f5b942}
-.card{
- background:#1d293b;
- border:1px solid #38465b;
- border-radius:13px;
- padding:18px;
- margin:15px 0;
- overflow-wrap:anywhere;
-}
-.card h3{color:#f5b942}
-.empty{text-align:center;padding:35px;color:#bdc8d7}
-footer{text-align:center;padding:25px;color:#bdc8d7}
+:root{--ink:#190d2b;--plum:#321044;--pink:#ef6b9b;--rose:#ffb0c9;--gold:#f5c76b;--cream:#fff7ec;--muted:#d9c9dc;--glass:rgba(31,13,43,.72)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button{font:inherit}
+.hero{min-height:92vh;position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,rgba(22,9,34,.92),rgba(35,11,43,.55),rgba(24,10,34,.25)),url('https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=2200&q=85') center/cover}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--ink));pointer-events:none}
+nav{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,5vw,70px);background:rgba(20,8,31,.62);backdrop-filter:blur(14px);border-bottom:1px solid rgba(245,199,107,.2)}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:58px;height:58px;object-fit:contain;border-radius:12px}.brand-name{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:1.5rem}.brand-sub{display:block;font-size:.64rem;letter-spacing:.5px;color:#fff;line-height:1.2;max-width:210px}
+.navlinks{display:flex;gap:22px;align-items:center;font-size:.9rem}.navlinks a:hover{color:var(--gold)}.lang{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:8px 13px;border-radius:30px;cursor:pointer}
+.hero-inner{position:relative;z-index:2;width:min(1160px,90%);margin:90px auto 60px}.eyebrow{color:var(--gold);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}.hero h1{font-family:Georgia,serif;font-size:clamp(3rem,8vw,6.8rem);line-height:.98;margin:18px 0;color:#fff;text-shadow:0 8px 35px #17091f}.hero h1 span{color:var(--gold)}.hero p{max-width:640px;color:#f8e9f0;font-size:clamp(1rem,2vw,1.2rem)}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:30px;font-weight:800;border:1px solid var(--gold);transition:.2s}.btn.primary{background:linear-gradient(120deg,#f5c76b,#f08a9f);color:#24102d;border:0}.btn.secondary{color:#fff;background:rgba(255,255,255,.08)}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+section{padding:82px clamp(18px,6vw,80px)}.section-wrap{width:min(1120px,100%);margin:auto}.section-tag{color:var(--gold);letter-spacing:2px;font-size:.75rem;font-weight:900;text-transform:uppercase}.section-title{font:700 clamp(2.1rem,5vw,3.6rem)/1.08 Georgia,serif;margin:10px 0 18px}.section-lead{max-width:760px;color:var(--muted);font-size:1.05rem}
+.about{background:radial-gradient(circle at 85% 10%,#552044 0,transparent 35%),#1c102b}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}.photo-card{min-height:360px;border-radius:28px;background:linear-gradient(0deg,rgba(24,8,34,.25),transparent),url('https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 22px 70px #08040d;border:1px solid rgba(245,199,107,.35)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035));border:1px solid rgba(245,199,107,.25);padding:25px;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.18)}.card .icon{font-size:2rem}.card h3{color:var(--gold);margin:10px 0 7px}.card p{color:var(--muted);margin:0}
+.how{background:linear-gradient(130deg,#30103f,#1b102b)}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:35px}.step{padding:23px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}.num{font:700 2rem Georgia;color:var(--pink)}
+.offers{background:#180d26}.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.offer{padding:22px;border-radius:20px;background:#2b1738;border:1px solid rgba(245,199,107,.3)}.offer h3{color:var(--gold);margin:0 0 8px}.status{display:inline-block;border-radius:20px;padding:4px 10px;background:rgba(94,214,156,.15);color:#8ff0ba;font-size:.75rem;font-weight:800}.empty{padding:24px;border:1px dashed rgba(245,199,107,.45);border-radius:18px;color:var(--muted);margin-top:22px}
+.partnership{background:linear-gradient(120deg,rgba(22,8,33,.9),rgba(42,15,48,.9)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=85') center/cover}.faq{background:#21112f}.faq details{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.15)}.faq summary{cursor:pointer;font-weight:800;color:var(--gold)}.faq details p{color:var(--muted)}
+.contact{background:linear-gradient(145deg,#3b1646,#1b0d2b)}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}.contact-box{padding:28px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(245,199,107,.25)}.contact-box a{color:var(--gold);overflow-wrap:anywhere}
+footer{text-align:center;padding:28px 18px;background:#10081b;color:#cbb9d0;font-size:.88rem}.gold{color:var(--gold)}
+@media(max-width:850px){.navlinks{gap:12px;font-size:.8rem}.about-grid{grid-template-columns:1fr}.photo-card{min-height:280px}.steps{grid-template-columns:repeat(2,1fr)}.cards,.offer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){nav{padding:10px 14px}.brand img{width:44px;height:44px}.brand-name{font-size:1.2rem}.brand-sub{font-size:.55rem;max-width:150px}.navlinks{display:none}.hero{min-height:88vh;background-position:58% center}.hero-inner{margin-top:100px}.hero h1{font-size:3.25rem}section{padding:64px 18px}.cards,.offer-grid,.steps,.contact-grid{grid-template-columns:1fr}.photo-card{min-height:230px}}
 </style>
 </head>
 <body>
-
-<header>
- <div class="logo">TCUP</div>
- <h2>Public Gallery</h2>
- <p>Every Cup Tells a Brand.</p>
+<nav>
+ <a class="brand" href="#home" aria-label="TCUP home">
+  <img src="logo.png" alt="TCUP logo" onerror="this.style.display='none'">
+  <span><span class="brand-name">TCUP</span><span class="brand-sub">Tomars Community Ultra Production</span></span>
+ </a>
+ <div class="navlinks"><a href="#about" data-en="About" data-hi="हमारे बारे में">About</a><a href="#how" data-en="How it works" data-hi="कैसे काम करता है">How it works</a><a href="#offers" data-en="Offers" data-hi="ऑफर्स">Offers</a><a href="#partner" data-en="Partner" data-hi="पार्टनर बनें">Partner</a><a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a></div>
+ <button class="lang" id="langBtn" type="button">हिन्दी</button>
+</nav>
+<header class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow" data-en="Born in Jaipur • Built for local businesses" data-hi="जयपुर से शुरुआत • स्थानीय व्यवसायों के लिए">Born in Jaipur • Built for local businesses</div>
+  <h1>Every Cup<br><span>Tells a Brand.</span></h1>
+  <p data-en="A small tea cup can create a big connection. TCUP brings local businesses and everyday customers together through creative cup advertising and QR-powered discovery." data-hi="चाय का एक छोटा कप भी बड़ा जुड़ाव बना सकता है। TCUP कप विज्ञापन और QR के माध्यम से स्थानीय व्यवसायों को ग्राहकों से जोड़ता है।">A small tea cup can create a big connection. TCUP brings local businesses and everyday customers together through creative cup advertising and QR-powered discovery.</p>
+  <div class="actions"><a class="btn primary" href="#how" data-en="Discover TCUP" data-hi="TCUP को जानें">Discover TCUP</a><a class="btn secondary" href="https://wa.me/917300307652" target="_blank" rel="noopener" data-en="Talk to our team" data-hi="हमसे बात करें">Talk to our team</a></div>
+ </div>
 </header>
-
-<main>
- <h2>Published Stories & Offers</h2>
- <div id="gallery" class="empty">Loading published records...</div>
-</main>
-
-<footer>
- © TCUP | Tomars Community Ultra Production
-</footer>
-
-<script type="module">
-import {initializeApp} from
-"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-
-import {
- getFirestore, collection, getDocs, query, where
-} from
-"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyDv7bcfkskH9_bYrYqSM9cE3FDtcVWU2b8",
- authDomain: "tcup-7866c.firebaseapp.com",
- projectId: "tcup-7866c",
- storageBucket: "tcup-7866c.firebasestorage.app",
- messagingSenderId: "69742367467",
- appId: "1:69742367467:web:75c7a0c64b9f985b18a4ae",
- measurementId: "G-38X634Z1WW"
-};
-
-const app=initializeApp(firebaseConfig);
-const db=getFirestore(app);
-const gallery=document.getElementById("gallery");
-
-async function loadGallery(){
- try{
-  const q=query(
-   collection(db,"proofs"),
-   where("status","==","published")
-  );
-
-  const snapshot=await getDocs(q);
-  gallery.innerHTML="";
-
-  if(snapshot.empty){
-   gallery.textContent="No published records yet.";
-   return;
-  }
-
-  snapshot.forEach(item=>{
-   const data=item.data();
-
-   const card=document.createElement("article");
-   card.className="card";
-
-   const title=document.createElement("h3");
-   title.textContent=data.title || "TCUP Update";
-
-   const description=document.createElement("p");
-   description.textContent=data.description || "";
-
-   card.append(title,description);
-   gallery.append(card);
-  });
-
- }catch(error){
-  gallery.textContent="Unable to load gallery: "+error.message;
- }
-}
-
-loadGallery();
+<section class="about" id="about"><div class="section-wrap about-grid">
+ <div><div class="section-tag" data-en="Our story" data-hi="हमारी कहानी">Our story</div><h2 class="section-title" data-en="A new way to connect Jaipur." data-hi="जयपुर को जोड़ने का एक नया तरीका।">A new way to connect Jaipur.</h2>
+ <p class="section-lead" data-en="TCUP stands for Tomars Community Ultra Production. Our idea is simple: turn an everyday cutting-chai cup into a useful space where local brands can be discovered. A customer enjoys chai, scans a QR code and explores a business, offer or story." data-hi="TCUP का पूरा नाम Tomars Community Ultra Production है। हमारा विचार सरल है: रोज़मर्रा की कटिंग चाय के कप को ऐसा माध्यम बनाना जहाँ स्थानीय ब्रांड लोगों तक पहुँचें। ग्राहक चाय का आनंद लेते हुए QR कोड स्कैन करके किसी व्यवसाय, ऑफर या जानकारी तक पहुँच सकता है।">TCUP stands for Tomars Community Ultra Production. Our idea is simple: turn an everyday cutting-chai cup into a useful space where local brands can be discovered. A customer enjoys chai, scans a QR code and explores a business, offer or story.</p>
+ <p class="gold"><strong>“Every Cup Tells a Brand.”</strong></p></div><div class="photo-card" role="img" aria-label="Jaipur heritage architecture"></div>
+</div></section>
+<section class="how" id="how"><div class="section-wrap"><div class="section-tag" data-en="Simple experience" data-hi="आसान अनुभव">Simple experience</div><h2 class="section-title" data-en="How TCUP works" data-hi="TCUP कैसे काम करता है">How TCUP works</h2><p class="section-lead" data-en="A simple journey from a cup of chai to a local discovery." data-hi="चाय के कप से स्थानीय व्यवसाय तक एक आसान सफर।">A simple journey from a cup of chai to a local discovery.</p>
+<div class="steps"><div class="step"><div class="num">01</div><h3 data-en="Enjoy your chai" data-hi="चाय का आनंद लें">Enjoy your chai</h3><p data-en="Find a participating tea shop and enjoy your regular cutting chai." data-hi="हमारे सहभागी चाय स्टॉल से अपनी पसंदीदा कटिंग चाय लें।">Find a participating tea shop and enjoy your regular cutting chai.</p></div>
+<div class="step"><div class="num">02</div><h3 data-en="Scan the QR" data-hi="QR स्कैन करें">Scan the QR</h3><p data-en="Use your phone camera to scan the printed QR code on the cup." data-hi="कप पर छपे QR कोड को मोबाइल कैमरे से स्कैन करें।">Use your phone camera to scan the printed QR code on the cup.</p></div>
+<div class="step"><div class="num">03</div><h3 data-en="Discover a brand" data-hi="ब्रांड को जानें">Discover a brand</h3><p data-en="Explore the participating business, its information or current offer." data-hi="संबंधित व्यवसाय, उसकी जानकारी या उपलब्ध ऑफर देखें।">Explore the participating business, its information or current offer.</p></div>
+<div class="step"><div class="num">04</div><h3 data-en="Connect locally" data-hi="स्थानीय जुड़ाव">Connect locally</h3><p data-en="Contact the business directly if its product or service interests you." data-hi="पसंद आने पर व्यवसाय से सीधे संपर्क करें।">Contact the business directly if its product or service interests you.</p></div></div>
+</div></section>
+<section class="offers" id="offers"><div class="section-wrap"><div class="section-tag" data-en="Live updates" data-hi="ताज़ा अपडेट">Live updates</div><h2 class="section-title" data-en="Featured brand offers" data-hi="ब्रांड के खास ऑफर्स">Featured brand offers</h2><p class="section-lead" data-en="Offers published by the TCUP team will appear here." data-hi="TCUP टीम द्वारा प्रकाशित ऑफर्स यहाँ दिखाई देंगे।">Offers published by the TCUP team will appear here.</p><div id="offerGrid" class="offer-grid"><div class="empty" data-en="Loading published offers…" data-hi="प्रकाशित ऑफर्स लोड हो रहे हैं…">Loading published offers…</div></div><p id="offerNote" class="section-lead" style="font-size:.85rem;margin-top:15px"></p></div></section>
+<section class="partnership" id="partner"><div class="section-wrap"><div class="section-tag" data-en="Grow together" data-hi="साथ मिलकर आगे बढ़ें">Grow together</div><h2 class="section-title" data-en="Put your brand in people's hands." data-hi="अपने ब्रांड को लोगों तक पहुँचाएँ।">Put your brand in people's hands.</h2><p class="section-lead" data-en="Are you a local business, shop, café, service provider or tea-shop partner in Jaipur? Connect with TCUP to discuss a possible campaign. Campaign availability, pricing and reach are confirmed directly with our team." data-hi="क्या आप जयपुर में स्थानीय व्यवसाय, दुकान, कैफे, सेवा प्रदाता या चाय स्टॉल संचालक हैं? संभावित अभियान पर चर्चा करने के लिए TCUP से जुड़ें। अभियान की उपलब्धता, कीमत और पहुँच की पुष्टि हमारी टीम सीधे करेगी।">Are you a local business, shop, café, service provider or tea-shop partner in Jaipur? Connect with TCUP to discuss a possible campaign. Campaign availability, pricing and reach are confirmed directly with our team.</p><div class="actions"><a class="btn primary" href="https://wa.me/917300307652?text=Hello%20TCUP%2C%20I%20want%20to%20discuss%20a%20partnership." target="_blank" rel="noopener" data-en="Discuss a partnership" data-hi="पार्टनरशिप पर बात करें">Discuss a partnership</a><a class="btn secondary" href="mailto:chetnadlp328024@gmail.com" data-en="Send an email" data-hi="ईमेल भेजें">Send an email</a></div></div></section>
+<section class="faq"><div class="section-wrap"><div class="section-tag">FAQ</div><h2 class="section-title" data-en="Questions, answered." data-hi="आपके सवाल, हमारे जवाब।">Questions, answered.</h2>
+<details><summary data-en="What is TCUP?" data-hi="TCUP क्या है?">What is TCUP?</summary><p data-en="TCUP is a Jaipur-focused concept connecting local businesses and customers through advertising on paper tea cups and QR-based discovery." data-hi="TCUP जयपुर-केंद्रित एक पहल है, जो पेपर चाय कप पर विज्ञापन और QR के माध्यम से स्थानीय व्यवसायों और ग्राहकों को जोड़ने का प्रयास करती है।">TCUP is a Jaipur-focused concept connecting local businesses and customers through advertising on paper tea cups and QR-based discovery.</p></details>
+<details><summary data-en="Does scanning a cup QR cost anything?" data-hi="कप का QR स्कैन करने का कोई शुल्क है?">Does scanning a cup QR cost anything?</summary><p data-en="Scanning the QR code and viewing this website does not carry a TCUP access fee. Your mobile network provider may charge for data usage." data-hi="QR स्कैन करने और वेबसाइट देखने के लिए TCUP कोई एक्सेस शुल्क नहीं लेता। मोबाइल डेटा का शुल्क आपके नेटवर्क प्रदाता के अनुसार हो सकता है।">Scanning the QR code and viewing this website does not carry a TCUP access fee. Your mobile network provider may charge for data usage.</p></details>
+<details><summary data-en="How can my business participate?" data-hi="मेरा व्यवसाय कैसे जुड़ सकता है?">How can my business participate?</summary><p data-en="Contact the TCUP team. We will discuss campaign details, availability and terms before confirming anything." data-hi="TCUP टीम से संपर्क करें। किसी भी पुष्टि से पहले अभियान का विवरण, उपलब्धता और शर्तों पर चर्चा की जाएगी।">Contact the TCUP team. We will discuss campaign details, availability and terms before confirming anything.</p></details>
+<details><summary data-en="Are all offers available everywhere?" data-hi="क्या सभी ऑफर हर जगह उपलब्ध हैं?">Are all offers available everywhere?</summary><p data-en="No. Each offer may have its own location, dates and conditions. Check the individual offer details and confirm with the business." data-hi="नहीं। हर ऑफर की जगह, तारीख और शर्तें अलग हो सकती हैं। ऑफर का विवरण देखें और व्यवसाय से पुष्टि करें।">No. Each offer may have its own location, dates and conditions. Check the individual offer details and confirm with the business.</p></details>
+</div></section>
+<section class="contact" id="contact"><div class="section-wrap"><div class="section-tag" data-en="Say hello" data-hi="संपर्क करें">Say hello</div><h2 class="section-title" data-en="Let's build local connections." data-hi="आइए, स्थानीय जुड़ाव बनाएँ।">Let's build local connections.</h2><div class="contact-grid"><div class="contact-box"><h3 data-en="Contact TCUP" data-hi="TCUP से संपर्क">Contact TCUP</h3><p>WhatsApp: <a href="https://wa.me/917300307652" target="_blank" rel="noopener">+91 73003 07652</a></p><p>Email: <a href="mailto:chetnadlp328024@gmail.com">chetnadlp328024@gmail.com</a></p><p data-en="Jaipur, Rajasthan, India" data-hi="जयपुर, राजस्थान, भारत">Jaipur, Rajasthan, India</p></div><div class="contact-box"><h3 data-en="Our promise" data-hi="हमारा वादा">Our promise</h3><p data-en="We aim to make local discovery simple, useful and community-minded. Campaign details are shared transparently before participation." data-hi="हम स्थानीय जानकारी को सरल, उपयोगी और समुदाय-केंद्रित बनाना चाहते हैं। भागीदारी से पहले अभियान का विवरण स्पष्ट रूप से साझा किया जाएगा।">We aim to make local discovery simple, useful and community-minded. Campaign details are shared transparently before participation.</p><p class="gold"><strong>Every Cup Tells a Brand.</strong></p></div></div></div></section>
+<footer>© <span id="year"></span> <strong class="gold">TCUP</strong> — Tomars Community Ultra Production. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+let currentLang='en';
+document.getElementById('langBtn').addEventListener('click',()=>{
+ currentLang=currentLang==='en'?'hi':'en';
+ document.documentElement.lang=currentLang;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.getAttribute('data-'+currentLang)});
+ document.getElementById('langBtn').textContent=currentLang==='en'?'हिन्दी':'English';
+});
 </script>
-
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const firebaseConfig={
+ apiKey:"AIzaSyDv7bcfkskH9_bYrYqSM9cE3FDtcVWU2b8",
+ authDomain:"tcup-7866c.firebaseapp.com",
+ projectId:"tcup-7866c",
+ storageBucket:"tcup-7866c.firebasestorage.app",
+ messagingSenderId:"69742367467",
+ appId:"1:69742367467:web:75c7a0c64b9f985b18a4ae",
+ measurementId:"G-38X634Z1WW"
+};
+const grid=document.getElementById('offerGrid');
+const note=document.getElementById('offerNote');
+try{
+ const app=initializeApp(firebaseConfig);
+ const db=getFirestore(app);
+ const q=query(collection(db,"proofs"),where("status","==","published"));
+ const snap=await getDocs(q);
+ grid.replaceChildren();
+ if(snap.empty){
+  const empty=document.createElement('div');empty.className='empty';empty.textContent='No published offers yet. Please check back soon.';grid.appendChild(empty);
+ }else{
+  snap.forEach(docSnap=>{
+   const data=docSnap.data();
+   const card=document.createElement('article');card.className='offer';
+   const title=document.createElement('h3');title.textContent=data.title||'TCUP Featured Update';
+   const desc=document.createElement('p');desc.textContent=data.description||'Contact TCUP for more information.';
+   const badge=document.createElement('span');badge.className='status';badge.textContent='Published';
+   card.append(title,desc,badge);grid.appendChild(card);
+  });
+ }
+}catch(error){
+ console.error('TCUP offers could not load:',error);
+ grid.innerHTML='<div class="empty">Offers are temporarily unavailable. Please contact TCUP for current information.</div>';
+ note.textContent='The public website is still available; the live offers section needs a working Firebase connection and published records.';
+}
+</script>
 </body>
-</html>
+                                                         </html>
