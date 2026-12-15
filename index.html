@@ -1,229 +1,53 @@
-
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TCUP Admin Dashboard</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170d25"><title>TCUP | Admin Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:18px}
-.card{max-width:650px;margin:25px auto;background:#1d293b;padding:22px;border-radius:16px}
-h1{color:#f5b942}
-input,textarea,button{width:100%;padding:13px;margin:8px 0;border-radius:8px;font-size:15px}
-input,textarea{background:#101827;color:white;border:1px solid #526078}
-button{background:#f5b942;color:#172033;border:0;font-weight:bold}
-.secondary{background:#34445c;color:white}
-.item{background:#101827;padding:14px;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
-.small{font-size:13px;color:#bdc8d7}
-.hidden{display:none}
-</style>
-</head>
-<body>
-<div class="card">
-<h1>TCUP ADMIN</h1>
-<p>Every Cup Tells a Brand.</p>
-
-<section id="login">
-<h2>Admin Login</h2>
-<input id="email" type="email" placeholder="Admin Email">
-<input id="password" type="password" placeholder="Password">
-<button id="loginBtn">Login</button>
-</section>
-
-<section id="verify" class="hidden">
-<h2>Email Verification Required</h2>
-<p>Verify your email to continue.</p>
-<button id="sendVerify">Send Verification Email</button>
-<button id="checkVerify" class="secondary">Check Verification</button>
-<button id="logout1" class="secondary">Logout</button>
-</section>
-
+:root{--bg:#170d25;--panel:#281737;--gold:#f4c66c;--pink:#ed82a8;--cream:#fff8ef;--muted:#cbbbd2;--line:rgba(244,198,108,.23);--green:#80e0ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#492047,transparent 32%),var(--bg);color:var(--cream);font-family:system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.top{position:sticky;top:0;z-index:5;background:#170d25ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 4%;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;object-fit:contain}.brand b{display:block;color:var(--gold);letter-spacing:2px;font-size:1.2rem}.brand small{color:var(--muted);font-size:.7rem}.pill{border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:var(--gold);font-size:.72rem;font-weight:bold}
+main{width:min(1180px,94%);margin:28px auto 60px}.panel{background:linear-gradient(145deg,#342044,#21132e);border:1px solid var(--line);border-radius:21px;padding:clamp(17px,3vw,27px);box-shadow:0 18px 50px #0003}.auth{max-width:480px;margin:8vh auto}.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:2px;font-weight:900;text-transform:uppercase}h1{font:700 clamp(2rem,5vw,3rem) Georgia;margin:8px 0;color:var(--gold)}h2{font:700 1.45rem Georgia;margin:0}.muted,.hint{color:var(--muted)}.hint{font-size:.8rem}
+.field{display:grid;gap:7px;margin:14px 0}.field label{color:#f5dfb6;font-size:.86rem;font-weight:700}.field input,.field textarea{width:100%;background:#170e24;color:white;border:1px solid #624b70;border-radius:11px;padding:13px;outline:none}.field textarea{min-height:125px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:12px 16px;font-weight:850;background:linear-gradient(120deg,var(--gold),#f0a0a9);color:#28152e}.btn.secondary{background:#493456;color:white;border:1px solid #70547b}.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line)}.full{width:100%;margin-top:8px}.btn:disabled{opacity:.5}.message{margin-top:13px;padding:11px;border-radius:10px;background:#ffffff0d;color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat{background:linear-gradient(135deg,#392347,#251532);border:1px solid var(--line);padding:17px;border-radius:16px}.stat b{display:block;font:700 2rem Georgia;color:var(--gold)}.stat span{font-size:.8rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr .9fr;gap:17px;align-items:start}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.upload{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.future{border:1px dashed #80668c;border-radius:14px;padding:16px 8px;text-align:center;background:#ffffff08}.future strong{display:block;font-size:.85rem}.future small{color:var(--muted);font-size:.7rem}.symbol{font-size:1.7rem}
+.record{background:#160d22aa;border:1px solid var(--line);padding:15px;border-radius:14px;margin:11px 0}.record h3{color:var(--gold);margin:0 0 7px}.record p{white-space:pre-wrap;overflow-wrap:anywhere;color:#e2d5e8;font-size:.9rem}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.status{font-size:.7rem;font-weight:900;border-radius:30px;padding:5px 9px;background:#ffffff12;color:var(--muted)}.published{background:#50dc9122;color:var(--green)}.private{background:#f4c66c20;color:var(--gold)}.empty{padding:22px;border:1px dashed #70547b;border-radius:14px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:#9d8aa7;padding:25px;font-size:.78rem}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}}@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}.upload{grid-template-columns:1fr}.top{padding:10px 13px}.brand img{width:40px;height:40px}}
+</style></head><body>
+<header class="top"><a class="brand" href="#"><img src="logo.png" alt="TCUP logo" onerror="this.style.display='none'"><span><b>TCUP ADMIN</b><small>Tomars Community Ultra Production</small></span></a><span class="pill">ROYAL JAIPUR • ADMIN STUDIO</span></header>
+<main>
+<section id="login" class="panel auth"><div class="eyebrow">Secure workspace</div><h1>Welcome back.</h1><p class="muted">Sign in to manage TCUP website updates and brand records.</p>
+<div class="field"><label for="email">Admin email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
+<button class="btn full" id="loginBtn">Sign in to dashboard</button><div id="loginMessage" class="message" aria-live="polite">Authorized admin account only.</div></section>
+<section id="verify" class="panel auth hidden"><div class="eyebrow">Account security</div><h1>Verify your email</h1><p class="muted">Verify the admin email address before opening the dashboard.</p><button class="btn full" id="sendVerify">Send verification email</button><button class="btn secondary full" id="checkVerify">I have verified — check again</button><button class="btn ghost full" id="logout1">Log out</button><div id="verifyMessage" class="message"></div></section>
 <section id="dashboard" class="hidden">
-<h2>Dashboard</h2>
-<p id="adminEmail" class="small"></p>
-
-<h3>Add New Record</h3>
-<input id="title" placeholder="Record Title">
-<textarea id="description" placeholder="Description"></textarea>
-<button id="addRecord">Save Private Record</button>
-
-<h3>Evidence Records</h3>
-<button id="refresh" class="secondary">Refresh Records</button>
-<div id="records"></div>
-<button id="logout2" class="secondary">Logout</button>
-</section>
-
-<p id="message" aria-live="polite"></p>
-</div>
-
+<div class="welcome"><div><div class="eyebrow">Your control room</div><h1>Dashboard Overview</h1><div class="muted" id="adminEmail"></div></div><button class="btn secondary" id="logout2">Log out</button></div>
+<div class="stats"><div class="stat"><b id="totalCount">—</b><span>Total records</span></div><div class="stat"><b id="publishedCount">—</b><span>Published</span></div><div class="stat"><b id="privateCount">—</b><span>Private drafts</span></div></div>
+<div class="grid"><section class="panel"><div class="head"><h2>Create a brand update</h2><span class="pill">TEXT RECORD</span></div><p class="hint">Add a title and description. Save privately first, then publish when ready.</p>
+<div class="field"><label for="title">Brand / record title *</label><input id="title" maxlength="120" placeholder="e.g. Brand name or campaign title"></div>
+<div class="field"><label for="description">Description</label><textarea id="description" maxlength="3000" placeholder="Write the offer, details, contact information or update..."></textarea><small class="hint">Up to 3,000 characters. Do not enter passwords or private customer information.</small></div>
+<button class="btn full" id="addRecord">Save as private draft</button><div id="dashboardMessage" class="message">Your record remains private until you publish it.</div>
+<div style="margin-top:25px"><div class="head"><h2>Media library</h2><span class="pill">COMING LATER</span></div><p class="hint">These are placeholders only. Uploading is not enabled and no files are stored here.</p>
+<div class="upload"><div class="future"><div class="symbol">📷</div><strong>Photos</strong><small>After Storage setup</small></div><div class="future"><div class="symbol">🎬</div><strong>Videos</strong><small>After Storage setup</small></div><div class="future"><div class="symbol">📄</div><strong>PDF / Files</strong><small>After Storage setup</small></div></div></div>
+</section><section class="panel"><div class="head"><h2>Brand records</h2><button class="btn ghost" id="refresh">Refresh</button></div><p class="hint">Review records and choose whether they are private or published on the customer page.</p><div id="records"><div class="empty">Sign in to load records.</div></div></section></div></section>
+</main><footer>TCUP • Every Cup Tells a Brand. • Jaipur, Rajasthan</footer>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-
-import {
- getAuth, signInWithEmailAndPassword, sendEmailVerification,
- signOut, onAuthStateChanged, reload
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-
-import {
- getFirestore, collection, addDoc, getDocs, updateDoc,
- doc, serverTimestamp, query, orderBy
-} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
-
-const firebaseConfig = {
- apiKey: "AIzaSyDv7bcfkskH9_bYrYqSM9cE3FDtcVWU2b8",
- authDomain: "tcup-7866c.firebaseapp.com",
- projectId: "tcup-7866c",
- storageBucket: "tcup-7866c.firebasestorage.app",
- messagingSenderId: "69742367467",
- appId: "1:69742367467:web:75c7a0c64b9f985b18a4ae",
- measurementId: "G-38X634Z1WW"
-};
-
-const ADMIN_EMAIL = "sahabtomar586@gmail.com";
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-const loginBox = $("login");
-const verifyBox = $("verify");
-const dashboardBox = $("dashboard");
-
-function message(text){ $("message").textContent = text; }
-
-function show(section){
- loginBox.classList.add("hidden");
- verifyBox.classList.add("hidden");
- dashboardBox.classList.add("hidden");
- section.classList.remove("hidden");
-}
-
-$("loginBtn").onclick = async () => {
- const email = $("email").value.trim().toLowerCase();
- const password = $("password").value;
- if(email !== ADMIN_EMAIL){message("Unauthorized email.");return;}
- try{
-  message("Signing in...");
-  await signInWithEmailAndPassword(auth,email,password);
- }catch(e){message("Login error: "+e.message);}
-};
-
-$("sendVerify").onclick = async () => {
- try{
-  await sendEmailVerification(auth.currentUser);
-  message("Verification email sent. Check your Gmail.");
- }catch(e){message(e.message);}
-};
-
-$("checkVerify").onclick = async () => {
- try{
-  await reload(auth.currentUser);
-  if(auth.currentUser.emailVerified){
-   show(dashboardBox);
-   await loadRecords();
-  }else{message("Email is not verified yet.");}
- }catch(e){message(e.message);}
-};
-
-async function logout(){
- await signOut(auth);
- message("Logged out.");
-}
-$("logout1").onclick = logout;
-$("logout2").onclick = logout;
-
-onAuthStateChanged(auth, async user => {
- if(!user){show(loginBox);return;}
- if((user.email||"").toLowerCase() !== ADMIN_EMAIL){
-  await signOut(auth);
-  show(loginBox);
-  message("Unauthorized account.");
-  return;
- }
- await reload(user);
- if(auth.currentUser.emailVerified){
-  show(dashboardBox);
-  $("adminEmail").textContent = user.email;
-  await loadRecords();
- }else{
-  show(verifyBox);
-  message("Please verify your email.");
- }
-});
-
-$("addRecord").onclick = async () => {
- const user = auth.currentUser;
- const title = $("title").value.trim();
- const description = $("description").value.trim();
-
- if(!user || !user.emailVerified){message("Please login and verify email.");return;}
- if(!title){message("Enter a title.");return;}
-
- try{
-  await addDoc(collection(db,"proofs"),{
-   title,
-   description,
-   status:"private",
-   ownerUid:user.uid,
-   createdAt:serverTimestamp()
-  });
-  $("title").value="";
-  $("description").value="";
-  message("Private record saved successfully.");
-  await loadRecords();
- }catch(e){message("Save error: "+e.message);}
-};
-
-async function loadRecords(){
- const area = $("records");
- area.textContent = "Loading...";
- try{
-  const q = query(collection(db,"proofs"),orderBy("createdAt","desc"));
-  const snapshot = await getDocs(q);
-  area.innerHTML = "";
-
-  if(snapshot.empty){
-   area.textContent = "No records found.";
-   return;
-  }
-
-  snapshot.forEach(item => {
-   const data = item.data();
-   const box = document.createElement("div");
-   box.className="item";
-
-   const heading=document.createElement("h3");
-   heading.textContent=data.title || "Untitled";
-   const desc=document.createElement("p");
-   desc.textContent=data.description || "";
-   const status=document.createElement("p");
-   status.textContent="Status: "+(data.status || "unknown");
-   status.className="small";
-
-   box.append(heading,desc,status);
-
-   const button=document.createElement("button");
-   button.textContent=data.status==="published"?"Make Private":"Publish";
-   button.onclick=async()=>{
-    try{
-     await updateDoc(doc(db,"proofs",item.id),{
-      status:data.status==="published"?"private":"published"
-     });
-     message("Record status updated.");
-     await loadRecords();
-    }catch(e){message("Update error: "+e.message);}
-   };
-   box.append(button);
-   area.append(box);
-  });
- }catch(e){
-  area.textContent="Could not load records: "+e.message;
- }
-}
-
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,sendEmailVerification,signOut,onAuthStateChanged,reload}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,updateDoc,doc,serverTimestamp,query,orderBy}from"https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+const config={apiKey:"AIzaSyDv7bcfkskH9_bYrYqSM9cE3FDtcVWU2b8",authDomain:"tcup-7866c.firebaseapp.com",projectId:"tcup-7866c",storageBucket:"tcup-7866c.firebasestorage.app",messagingSenderId:"69742367467",appId:"1:69742367467:web:75c7a0c64b9f985b18a4ae",measurementId:"G-38X634Z1WW"};
+const ADMIN_EMAIL="sahabtomar586@gmail.com",app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id);
+const login=$("login"),verify=$("verify"),dashboard=$("dashboard");
+function show(s){[login,verify,dashboard].forEach(x=>x.classList.add("hidden"));s.classList.remove("hidden")}
+function say(t,id="dashboardMessage"){$(id).textContent=t}
+$("loginBtn").onclick=async()=>{let email=$("email").value.trim().toLowerCase(),password=$("password").value;if(email!==ADMIN_EMAIL){say("This email is not authorized.","loginMessage");return}if(!password){say("Enter your password.","loginMessage");return}$("loginBtn").disabled=true;say("Signing in…","loginMessage");try{await signInWithEmailAndPassword(auth,email,password)}catch(e){say("Login failed: "+e.message,"loginMessage")}finally{$("loginBtn").disabled=false}};
+$("sendVerify").onclick=async()=>{try{await sendEmailVerification(auth.currentUser);say("Verification email sent. Check your inbox.","verifyMessage")}catch(e){say(e.message,"verifyMessage")}};
+$("checkVerify").onclick=async()=>{try{await reload(auth.currentUser);if(auth.currentUser.emailVerified){show(dashboard);$("adminEmail").textContent=auth.currentUser.email;await loadRecords()}else say("Email is not verified yet.","verifyMessage")}catch(e){say(e.message,"verifyMessage")}};
+async function logout(){await signOut(auth);say("You have logged out.","loginMessage")} $("logout1").onclick=logout;$("logout2").onclick=logout;
+onAuthStateChanged(auth,async user=>{if(!user){show(login);return}if((user.email||"").toLowerCase()!==ADMIN_EMAIL){await signOut(auth);show(login);say("Unauthorized account.","loginMessage");return}try{await reload(user);if(auth.currentUser.emailVerified){show(dashboard);$("adminEmail").textContent=user.email;await loadRecords()}else show(verify)}catch(e){show(login);say(e.message,"loginMessage")}});
+$("addRecord").onclick=async()=>{let user=auth.currentUser,title=$("title").value.trim(),description=$("description").value.trim();if(!user||!user.emailVerified){say("Please sign in with the verified admin email.");return}if(!title){say("Please enter a title.");return}let b=$("addRecord");b.disabled=true;b.textContent="Saving…";try{await addDoc(collection(db,"proofs"),{title,description,status:"private",ownerUid:user.uid,createdAt:serverTimestamp()});$("title").value="";$("description").value="";say("Private draft saved successfully.");await loadRecords()}catch(e){say("Save error: "+e.message)}finally{b.disabled=false;b.textContent="Save as private draft"}};
+async function loadRecords(){let area=$("records");area.textContent="Loading records…";try{let snap=await getDocs(query(collection(db,"proofs"),orderBy("createdAt","desc")));area.replaceChildren();let pub=0,priv=0;$("totalCount").textContent=snap.size;if(snap.empty)area.innerHTML='<div class="empty">No records yet. Create your first private draft.</div>';snap.forEach(item=>{let d=item.data(),isPub=d.status==="published";isPub?pub++:priv++;let card=document.createElement("article");card.className="record";let h=document.createElement("h3");h.textContent=d.title||"Untitled record";let p=document.createElement("p");p.textContent=d.description||"No description added.";let foot=document.createElement("div");foot.className="foot";let badge=document.createElement("span");badge.className="status "+(isPub?"published":"private");badge.textContent=isPub?"PUBLISHED":"PRIVATE DRAFT";let btn=document.createElement("button");btn.className="btn "+(isPub?"secondary":"");btn.textContent=isPub?"Make private":"Publish";btn.onclick=async()=>{btn.disabled=true;try{await updateDoc(doc(db,"proofs",item.id),{status:isPub?"private":"published"});say(isPub?"Record moved to private.":"Record published on customer page.");await loadRecords()}catch(e){say("Update error: "+e.message);btn.disabled=false}};foot.append(badge,btn);card.append(h,p,foot);area.append(card)});$("publishedCount").textContent=pub;$("privateCount").textContent=priv}catch(e){area.textContent="Could not load records: "+e.message;say("Check Firestore rules and internet connection.")}}
 $("refresh").onclick=loadRecords;
-</script>
-</body>
-</html>
-
+</script></body></html>
